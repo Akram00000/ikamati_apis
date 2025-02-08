@@ -47,6 +47,7 @@ def request_room_swap():
         requested_room_id = requested_room['id']
         if requested_room_id == None:
             supabase.table('users').update({'room_id': requested_room_id}).eq('id', requester_user_id).execute()
+            update_room_availability()
 
         existing_request = supabase.table('room_swap_requests')\
             .select('id')\
